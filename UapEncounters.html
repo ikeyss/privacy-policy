@@ -3,132 +3,276 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PURSUE — Índice Visual e Cronológico de Vídeos UAP</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Política de Privacidade — UAP Encounters | Ikeys Apps Mobile</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-end: #090d16;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-end) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 2rem 1rem 3rem;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #a5b4fc;
+      background: var(--accent-soft);
+      border: 1px solid rgba(165, 180, 252, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    .lang-switch {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    h2 {
+      font-size: 1.15rem;
+      margin: 1.5rem 0 0.5rem;
+      color: #c7d2fe;
+    }
+    h2:first-child { margin-top: 0; }
+    p, li { color: #e2e8f0; font-size: 0.96rem; }
+    ul { padding-left: 1.25rem; }
+    .notice {
+      background: rgba(245, 158, 11, 0.12);
+      border-left: 4px solid var(--warn);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+    a { color: #a5b4fc; }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 1.75rem;
+    }
+  </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="container hero-inner">
-      <div class="hero-badge">PORTAL OFICIAL PURSUE • SOMENTE VÍDEOS • LINKS EXTERNOS</div>
-      <h1>Índice Visual &amp; Cronológico de Aparições UAP</h1>
-      <p class="hero-subtitle">
-        Catálogo cronológico dos registros em <strong>vídeo</strong> desclassificados pelo Departamento de Guerra dos EUA
-        (<a href="https://www.war.gov/UFO/" target="_blank" rel="noopener noreferrer">war.gov/UFO</a>).
-        Nenhum vídeo é hospedado aqui — cada card direciona diretamente para a fonte oficial.
-      </p>
-
-      <div class="stats-grid" id="stats-grid">
-        <div class="stat-card">
-          <span class="stat-value" id="stat-total">137</span>
-          <span class="stat-label">Vídeos Catalogados</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value" id="stat-span">1952 – 2026</span>
-          <span class="stat-label">Janela Cronológica</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value" id="stat-filtered">137</span>
-          <span class="stat-label">Exibindo Agora</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value" id="stat-releases">7 Lotes</span>
-          <span class="stat-label">Releases com Vídeo (R01–R08*)</span>
-        </div>
-      </div>
+  <div class="container">
+    <div class="header">
+      <div class="badge">🛸 UAP ENCOUNTERS · com.ikeys.uapencounters</div>
+      <h1>Política de Privacidade / Privacy Policy</h1>
+      <p class="subtitle">Ikeys Apps Mobile · Última atualização / Last updated: 13/12/2026</p>
     </div>
-  </header>
 
-  <main class="container">
-    <!-- Visual Chronological Histogram -->
-    <section class="panel timeline-chart-panel" aria-label="Distribuição cronológica por ano">
-      <div class="panel-header">
-        <h2>Distribuição Cronológica por Ano</h2>
-        <span class="panel-hint">Clique em uma barra para filtrar o ano</span>
-      </div>
-      <div class="year-chart" id="year-chart"></div>
-    </section>
+    <div class="lang-switch" role="tablist" aria-label="Idioma / Language">
+      <button class="lang-btn active" data-lang="pt" type="button">🇧🇷 Português</button>
+      <button class="lang-btn" data-lang="en" type="button">🇺🇸 English</button>
+      <button class="lang-btn" data-lang="es" type="button">🇪🇸 Español</button>
+    </div>
 
-    <!-- Controls & Filters -->
-    <section class="panel controls-panel" aria-label="Filtros e ordenação">
-      <div class="controls-row">
-        <div class="control-group search-group">
-          <label for="search-input">Buscar</label>
-          <input
-            type="search"
-            id="search-input"
-            placeholder="ID (ex: PR159), local, descrição ou ano..."
-            autocomplete="off"
-          />
+    <main class="card">
+      <!-- PT-BR -->
+      <section class="lang-section active" id="lang-pt">
+        <h2>1. Visão Geral</h2>
+        <p>Esta Política de Privacidade descreve como a <strong>Ikeys Apps Mobile</strong> trata informações no aplicativo móvel <strong>UAP Encounters</strong> (<code>com.ikeys.uapencounters</code>). O aplicativo é um índice visual e cronológico de registros públicos em vídeo relacionados a Fenômenos Anômalos Não Identificados (UAP).</p>
+
+        <div class="notice">
+          <strong>Aviso de Independência Governamental:</strong> O aplicativo <em>UAP Encounters</em> é desenvolvido de forma independente pela <strong>Ikeys Apps Mobile</strong> e <strong>não é afiliado, patrocinado, autorizado ou endossado</strong> pelo Governo dos Estados Unidos, pelo Departamento de Guerra dos EUA ou por qualquer outra agência governamental. Todos os links direcionam para fontes públicas oficiais (como <code>war.gov/UFO/</code> e <code>dvidshub.net</code>).
         </div>
 
-        <div class="control-group">
-          <label for="agency-select">Agência</label>
-          <select id="agency-select">
-            <option value="">Todas as Agências</option>
-          </select>
+        <h2>2. Dados Coletados</h2>
+        <p>A <strong>Ikeys Apps Mobile</strong> <strong>não coleta, não armazena em servidores próprios e não vende</strong> dados pessoais identificáveis (como nome, e-mail, telefone ou localização precisa). O aplicativo não exige login nem criação de conta.</p>
+
+        <h2>3. Armazenamento Local no Dispositivo</h2>
+        <p>O aplicativo utiliza armazenamento local (<code>Android DataStore</code>) exclusivamente no seu dispositivo para salvar suas preferências:</p>
+        <ul>
+          <li>Idioma selecionado (Português, Inglês ou Espanhol);</li>
+          <li>Preferência de tema (modo claro ou escuro);</li>
+          <li>Histórico local de vídeos acessados e itens marcados como favoritos;</li>
+          <li>Status local de compra Premium (remoção de anúncios).</li>
+        </ul>
+        <p>Esses dados permanecem no seu aparelho e podem ser apagados limpando o histórico dentro do aplicativo ou desinstalando o app.</p>
+
+        <h2>4. Serviços de Terceiros</h2>
+        <p>Para operar e se manter gratuito, o aplicativo integra os seguintes serviços oficiais do Google:</p>
+        <ul>
+          <li><strong>Google AdMob</strong> (exibição de anúncios em banner e intersticiais para usuários não-premium): pode coletar identificadores de publicidade do dispositivo, dados de diagnóstico e interação com anúncios. Saiba mais em <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</li>
+          <li><strong>Google Play Billing</strong> (compra única opcional <code>remove_ads</code> para remover anúncios): pagamentos são processados exclusivamente pelo Google Play. A Ikeys Apps Mobile não tem acesso a dados financeiros ou de cartão.</li>
+        </ul>
+
+        <h2>5. Links Externos e Vídeos</h2>
+        <p>O aplicativo <strong>não hospeda nem armazena arquivos de vídeo</strong>. Ao tocar em um botão para assistir, o link é aberto diretamente no navegador externo do dispositivo nas fontes oficiais (<code>https://www.war.gov/UFO/</code> e <code>https://www.dvidshub.net/</code>), que possuem suas próprias políticas de privacidade.</p>
+
+        <h2>6. Privacidade de Crianças</h2>
+        <p>O aplicativo não é direcionado especificamente a crianças menores de 13 anos e não coleta intencionalmente dados pessoais de menores.</p>
+
+        <h2>7. Alterações nesta Política</h2>
+        <p>Esta Política de Privacidade pode ser atualizada periodicamente. A data da última revisão estará sempre indicada no topo desta página.</p>
+
+        <h2>8. Contato</h2>
+        <p>Em caso de dúvidas sobre esta Política de Privacidade, entre em contato com:<br />
+        <strong>Ikeys Apps Mobile</strong><br />
+        E-mail: <a href="mailto:ikeys3d@gmail.com">ikeys3d@gmail.com</a></p>
+      </section>
+
+      <!-- EN -->
+      <section class="lang-section" id="lang-en">
+        <h2>1. Overview</h2>
+        <p>This Privacy Policy describes how <strong>Ikeys Apps Mobile</strong> handles information in the mobile application <strong>UAP Encounters</strong> (<code>com.ikeys.uapencounters</code>). The app provides a visual and chronological index of publicly released video records related to Unidentified Anomalous Phenomena (UAP).</p>
+
+        <div class="notice">
+          <strong>Government Non-Affiliation Notice:</strong> <em>UAP Encounters</em> is independently developed by <strong>Ikeys Apps Mobile</strong> and is <strong>not affiliated with, sponsored by, authorized, or endorsed by</strong> the United States Government, the U.S. Department of War, or any government agency. All links point to publicly available official sources (such as <code>war.gov/UFO/</code> and <code>dvidshub.net</code>).
         </div>
 
-        <div class="control-group">
-          <label for="release-select">Release (Lote)</label>
-          <select id="release-select">
-            <option value="">Todos os Lotes</option>
-          </select>
+        <h2>2. Data Collected</h2>
+        <p><strong>Ikeys Apps Mobile</strong> does <strong>not collect, store on its own servers, or sell</strong> personally identifiable information (such as name, email, phone number, or precise location). No login or account registration is required.</p>
+
+        <h2>3. Local Device Storage</h2>
+        <p>The app uses local storage (<code>Android DataStore</code>) solely on your device to save your preferences:</p>
+        <ul>
+          <li>Selected language (Portuguese, English, or Spanish);</li>
+          <li>Theme preference (light or dark mode);</li>
+          <li>Local history of opened videos and favorited items;</li>
+          <li>Local Premium status (ad removal).</li>
+        </ul>
+        <p>This data stays on your device and can be deleted by clearing the history in the app or uninstalling the app.</p>
+
+        <h2>4. Third-Party Services</h2>
+        <p>The app integrates the following official Google services:</p>
+        <ul>
+          <li><strong>Google AdMob</strong> (banner and interstitial ads for non-premium users): may collect device advertising identifiers, diagnostics, and ad interaction data. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</li>
+          <li><strong>Google Play Billing</strong> (optional one-time <code>remove_ads</code> purchase): payments are processed exclusively by Google Play. Ikeys Apps Mobile never accesses your payment details.</li>
+        </ul>
+
+        <h2>5. External Links and Videos</h2>
+        <p>The app does <strong>not host or store any video files</strong>. Tapping to watch opens the official external source (<code>https://www.war.gov/UFO/</code> or <code>https://www.dvidshub.net/</code>) in your device browser, which is governed by its own privacy policy.</p>
+
+        <h2>6. Children's Privacy</h2>
+        <p>This app is not specifically directed to children under 13 and does not knowingly collect personal data from children.</p>
+
+        <h2>7. Changes to This Policy</h2>
+        <p>This Privacy Policy may be updated from time to time. The latest revision date is always shown at the top of this page.</p>
+
+        <h2>8. Contact</h2>
+        <p>If you have any questions about this Privacy Policy, please contact:<br />
+        <strong>Ikeys Apps Mobile</strong><br />
+        Email: <a href="mailto:ikeys3d@gmail.com">ikeys3d@gmail.com</a></p>
+      </section>
+
+      <!-- ES -->
+      <section class="lang-section" id="lang-es">
+        <h2>1. Descripción General</h2>
+        <p>Esta Política de Privacidad describe cómo <strong>Ikeys Apps Mobile</strong> trata la información en la aplicación móvil <strong>UAP Encounters</strong> (<code>com.ikeys.uapencounters</code>). La aplicación es un índice visual y cronológico de registros públicos en video relacionados con Fenómenos Anómalos No Identificados (UAP).</p>
+
+        <div class="notice">
+          <strong>Aviso de Independencia Gubernamental:</strong> <em>UAP Encounters</em> es desarrollada de forma independiente por <strong>Ikeys Apps Mobile</strong> y <strong>no está afiliada, patrocinada, autorizada ni respaldada</strong> por el Gobierno de los Estados Unidos, el Departamento de Guerra de EE. UU. ni ninguna agencia gubernamental. Todos los enlaces dirigen a fuentes públicas oficiales (como <code>war.gov/UFO/</code> y <code>dvidshub.net</code>).
         </div>
 
-        <div class="control-group">
-          <label for="sensor-select">Sensor / Captura</label>
-          <select id="sensor-select">
-            <option value="">Todos os Sensores</option>
-          </select>
-        </div>
+        <h2>2. Datos Recopilados</h2>
+        <p><strong>Ikeys Apps Mobile</strong> <strong>no recopila, no almacena en servidores propios y no vende</strong> datos personales identificables (como nombre, correo electrónico, teléfono o ubicación precisa). No se requiere inicio de sesión ni registro.</p>
 
-        <div class="control-group">
-          <label for="year-select">Ano</label>
-          <select id="year-select">
-            <option value="">Todos os Anos</option>
-          </select>
-        </div>
-      </div>
+        <h2>3. Almacenamiento Local en el Dispositivo</h2>
+        <p>La aplicación utiliza almacenamiento local (<code>Android DataStore</code>) exclusivamente en tu dispositivo para guardar:</p>
+        <ul>
+          <li>Idioma seleccionado (Portugués, Inglés o Español);</li>
+          <li>Preferencia de tema (modo claro u oscuro);</li>
+          <li>Historial local de videos abiertos y favoritos;</li>
+          <li>Estado local Premium (eliminación de anuncios).</li>
+        </ul>
+        <p>Estos datos permanecen en tu dispositivo y puedes eliminarlos borrando el historial dentro de la app o desinstalándola.</p>
 
-      <div class="controls-footer">
-        <div class="toggle-group">
-          <button type="button" class="btn btn-chip active" id="view-timeline" data-view="timeline">
-            Linha do Tempo
-          </button>
-          <button type="button" class="btn btn-chip" id="view-grid" data-view="grid">
-            Grade Visual
-          </button>
-          <button type="button" class="btn btn-chip" id="sort-toggle">
-            Ordem: Mais antigo → Mais recente
-          </button>
-        </div>
-        <button type="button" class="btn btn-ghost" id="reset-filters">Limpar filtros</button>
-      </div>
-    </section>
+        <h2>4. Servicios de Terceros</h2>
+        <p>La aplicación integra los siguientes servicios oficiales de Google:</p>
+        <ul>
+          <li><strong>Google AdMob</strong> (anuncios de banner e intersticiales para usuarios no premium): puede recopilar identificadores de publicidad del dispositivo, diagnósticos e interacciones con anuncios. Consulta <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</li>
+          <li><strong>Google Play Billing</strong> (compra única opcional <code>remove_ads</code>): los pagos son procesados exclusivamente por Google Play. Ikeys Apps Mobile no accede a tus datos financieros.</li>
+        </ul>
 
-    <!-- Active Results Container -->
-    <section id="catalog-root" class="catalog-root" aria-live="polite"></section>
-  </main>
+        <h2>5. Enlaces Externos y Videos</h2>
+        <p>La aplicación <strong>no aloja ni almacena archivos de video</strong>. Al tocar para ver, el enlace se abre directamente en el navegador externo en las fuentes oficiales (<code>https://www.war.gov/UFO/</code> o <code>https://www.dvidshub.net/</code>), sujetas a sus propias políticas de privacidad.</p>
 
-  <!-- Detail Modal (official blurb + direct video links, no hosted video) -->
-  <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Fechar detalhes">&times;</button>
-      <div class="modal-meta" id="modal-meta"></div>
-      <h2 id="modal-title"></h2>
-      <p class="modal-description" id="modal-description"></p>
-      <div class="modal-actions" id="modal-actions"></div>
+        <h2>6. Privacidad de Menores</h2>
+        <p>La aplicación no está dirigida específicamente a menores de 13 años y no recopila intencionalmente datos personales de menores.</p>
+
+        <h2>7. Cambios en Esta Política</h2>
+        <p>Esta Política de Privacidad puede actualizarse periódicamente. La fecha de la última revisión siempre aparecerá en la parte superior de esta página.</p>
+
+        <h2>8. Contacto</h2>
+        <p>Si tienes preguntas sobre esta Política de Privacidad, contáctanos en:<br />
+        <strong>Ikeys Apps Mobile</strong><br />
+        Correo: <a href="mailto:ikeys3d@gmail.com">ikeys3d@gmail.com</a></p>
+      </section>
+    </main>
+
+    <div class="footer">
+      © 2026 Ikeys Apps Mobile · UAP Encounters
     </div>
   </div>
 
-  <footer class="footer container">
-    <p>
-      Fonte oficial: <a href="https://www.war.gov/UFO/" target="_blank" rel="noopener noreferrer">U.S. Department of War — PURSUE</a>.
-      *Release 07 não possui registros em vídeo. Aplicativo contém apenas links externos para os vídeos oficiais.
-    </p>
-  </footer>
-
-  <script src="data/uap-videos.js"></script>
-  <script src="app.js"></script>
+  <script>
+    const buttons = document.querySelectorAll('.lang-btn');
+    const sections = document.querySelectorAll('.lang-section');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        buttons.forEach(b => b.classList.toggle('active', b === btn));
+        sections.forEach(s => s.classList.toggle('active', s.id === `lang-${lang}`));
+      });
+    });
+  </script>
 </body>
 </html>

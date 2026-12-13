@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PURSUE — Índice Visual e Cronológico de Vídeos UAP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-badge">PORTAL OFICIAL PURSUE • SOMENTE VÍDEOS • LINKS EXTERNOS</div>
+      <h1>Índice Visual &amp; Cronológico de Aparições UAP</h1>
+      <p class="hero-subtitle">
+        Catálogo cronológico dos registros em <strong>vídeo</strong> desclassificados pelo Departamento de Guerra dos EUA
+        (<a href="https://www.war.gov/UFO/" target="_blank" rel="noopener noreferrer">war.gov/UFO</a>).
+        Nenhum vídeo é hospedado aqui — cada card direciona diretamente para a fonte oficial.
+      </p>
+
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-total">137</span>
+          <span class="stat-label">Vídeos Catalogados</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-span">1952 – 2026</span>
+          <span class="stat-label">Janela Cronológica</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-filtered">137</span>
+          <span class="stat-label">Exibindo Agora</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-releases">7 Lotes</span>
+          <span class="stat-label">Releases com Vídeo (R01–R08*)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Visual Chronological Histogram -->
+    <section class="panel timeline-chart-panel" aria-label="Distribuição cronológica por ano">
+      <div class="panel-header">
+        <h2>Distribuição Cronológica por Ano</h2>
+        <span class="panel-hint">Clique em uma barra para filtrar o ano</span>
+      </div>
+      <div class="year-chart" id="year-chart"></div>
+    </section>
+
+    <!-- Controls & Filters -->
+    <section class="panel controls-panel" aria-label="Filtros e ordenação">
+      <div class="controls-row">
+        <div class="control-group search-group">
+          <label for="search-input">Buscar</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="ID (ex: PR159), local, descrição ou ano..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="control-group">
+          <label for="agency-select">Agência</label>
+          <select id="agency-select">
+            <option value="">Todas as Agências</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="release-select">Release (Lote)</label>
+          <select id="release-select">
+            <option value="">Todos os Lotes</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="sensor-select">Sensor / Captura</label>
+          <select id="sensor-select">
+            <option value="">Todos os Sensores</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="year-select">Ano</label>
+          <select id="year-select">
+            <option value="">Todos os Anos</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls-footer">
+        <div class="toggle-group">
+          <button type="button" class="btn btn-chip active" id="view-timeline" data-view="timeline">
+            Linha do Tempo
+          </button>
+          <button type="button" class="btn btn-chip" id="view-grid" data-view="grid">
+            Grade Visual
+          </button>
+          <button type="button" class="btn btn-chip" id="sort-toggle">
+            Ordem: Mais antigo → Mais recente
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="reset-filters">Limpar filtros</button>
+      </div>
+    </section>
+
+    <!-- Active Results Container -->
+    <section id="catalog-root" class="catalog-root" aria-live="polite"></section>
+  </main>
+
+  <!-- Detail Modal (official blurb + direct video links, no hosted video) -->
+  <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Fechar detalhes">&times;</button>
+      <div class="modal-meta" id="modal-meta"></div>
+      <h2 id="modal-title"></h2>
+      <p class="modal-description" id="modal-description"></p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <footer class="footer container">
+    <p>
+      Fonte oficial: <a href="https://www.war.gov/UFO/" target="_blank" rel="noopener noreferrer">U.S. Department of War — PURSUE</a>.
+      *Release 07 não possui registros em vídeo. Aplicativo contém apenas links externos para os vídeos oficiais.
+    </p>
+  </footer>
+
+  <script src="data/uap-videos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
